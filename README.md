@@ -6,23 +6,23 @@ I give each person one hat, red or blue. I win if every group contains both colo
 
 **I can always win.** Even if you pick the groups specifically to trip me up.
 
-<img src="media/property-b-41.gif" alt="Sam belongs to two groups. Giving him a red hat fixes an all-blue group but makes the other group all red. Giving Jo a blue hat fixes both. The proof covers any 40 groups of five." width="520">
+<img src="media/property-b-41.gif" alt="A hat game illustrates Property B. Sam and Jo fix two overlapping groups. The timeline shows how the guaranteed number of groups rose from 15 to 40, and how scoring four groups at a time rules out an impossible list of 40." width="520">
 
-The [animation](media/property-b-41.gif) shows one example. The proof covers every way the groups can overlap, with no limit on the number of people.
+[Watch the animation](media/property-b-41.gif) · [Read the story, year by year](HISTORY.md) · [Check the proof](VERIFICATION.md)
 
 ## Why the answer says 41
 
 Mathematicians ask the question from the other player's point of view: how few groups of five could you pick to make me lose **whatever I do**? That minimum is called *m(5)*. A family of groups that I can colour successfully is said to have *Property B*.
 
-Since 40 groups can never force a loss, **m(5) ≥ 41**. That means *at least* 41. It does not say 41 groups are enough.
+Since 40 groups can never force a loss, **m(5) ≥ 41**. That means *at least* 41. It does not say 41 groups are enough. In 1969, [Abbott and Hanson](https://doi.org/10.4153/CMB-1969-107-x) showed that 51 can be enough. That puts the minimum somewhere from **41 to 51**, inclusive.
 
 [Grill and Linzmayer](https://arxiv.org/abs/2403.05674) established a lower bound of 32. In November 2026, [Shuai Li’s team at Shanghai Innovation Institute](https://www.sii.edu.cn/2026/1113/c54a1358/page.htm) reported 35 in Table 2. Their bound guarantees a win for up to 34 groups. This proof extends that guarantee to 40.
 
 ## How the proof works
 
-Suppose you could make me lose. If two people never appear together, we can treat them as one person: any winning hat assignment after the merge gives both original people the same hat. So a losing example would still be losing after the merge. Repeating this puts a limit on how many people we need to consider.
+Suppose you could make me lose. If two people never appear together, we can treat them as one person: any winning hat assignment after the merge gives both original people the same hat. So a losing example would still be losing after the merge. Repeating this leaves at most 28 people, no matter how many you started with.
 
-The second step counts how four groups can overlap. For a losing example, certain sums would have to be nonnegative. We found weights that make their combined score strictly negative for every possible overlap pattern. Those two facts cannot both hold.
+The second step counts how four groups can overlap. For a losing example, certain sums would have to be nonnegative. We found weights that make the combined score strictly negative for every overlap pattern after averaging over the ways to number the four groups. Those two facts cannot both hold.
 
 [Read the argument](review/proof.md) · [See the Lean statement](PropertyB41/Core.lean) · [See the final theorem](PropertyB41/Finish41.lean)
 

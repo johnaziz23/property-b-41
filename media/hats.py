@@ -200,12 +200,112 @@ def grid(n=40,accent=False):
         rect(x,y,217,54,27,YELLOW if accent and i>=34 else CREAM,INK,1.8)
         for k,p in enumerate(g):
             face(x+(k-2)*41,y+2,.388,p,p in b)
+# Counts here mean "any collection of this many groups is winnable".
+# The two historical bounds point in opposite directions. See HISTORY.md.
+milestones = [
+    ('1963', 'Erdős', 15),
+    ('1995', 'Goldberg & Russell’s method', 27),
+    ('2016', 'Aglave and colleagues', 28),
+    ('2024', 'Grill & Linzmayer', 31),
+    ('Nov 2026', 'Shuai Li’s team in Shanghai', 34),
+    ('Dec 2026', 'John Aziz with ChatGPT', 40),
+]
+
+def records(n):
+    txt(500,153,'How many groups can you',57)
+    txt(500,226,'ALWAYS get right?',66)
+    for j,(year,who,num) in enumerate(milestones[:n]):
+        y=320+108*j
+        txt(52,y,year,35,'headline',align='l')
+        txt(262,y,who,37,'body',align='l')
+        txt(947,y+12,str(num),59,'headline',GREEN,align='r')
+        for k in range(40):
+            colour=GREEN if k<num else '#E5DBCA'
+            if j==5 and k>=34:colour=YELLOW
+            rect(61+k*20,y+41,16,22,3,colour)
+    if n<6:
+        txt(500,925,'Each little bar is one group of five.',37,'body')
+
+def odds(n):
+    txt(500,158,'1963   /   Paul Erdős',43,'body')
+    txt(500,250,'Try hats at random.',79)
+    for i in range(32):
+        x=153+231*(i%4)
+        y=356+54*(i//4)
+        bad=i in (0,31)
+        rect(x,y,217,48,24,YELLOW if bad else CREAM,INK,1.8)
+        for k in range(5):
+            face(x+(k-2)*41,y+2,.35,k,bool(i & (1<<k)))
+    if n==1:
+        txt(500,838,'Of 32 ways to dress five people,',48,'body')
+        txt(500,914,'only two lose.',60)
+    else:
+        txt(500,834,'15 groups can spoil at most',50,'body')
+        txt(500,911,'30 in 32. So a win exists!',51)
+
+# Two different examples of a guest who occurs in several groups.
+# The four rows show one actual overlap pattern, not a certificate.
+example = [across,down,(0,2,4,6,8),(1,3,5,6,7)]
+assert len(set(example))==4 and all(mixed(g,stages[-1]) for g in example)
+def overlap(person):
+    txt(500,147,'December 2026   /   John Aziz',38,'body')
+    txt(500,235,'I worked with ChatGPT.',66)
+    txt(500,316,'We looked at four groups at a time.',46,'body')
+    for j,g in enumerate(example):
+        y=435+114*j
+        txt(144,y,str(j+1),44,'number')
+        rect(533,y,610,108,53,CREAM,INK,3)
+        for k,i in enumerate(g):
+            x=533+(k-2)*120
+            if i==person:dot(x,y,50,YELLOW)
+            face(x,y,.79,i,i in stages[-1])
+    assert sum(person in g for g in example)==3
+    who='Sam' if person==2 else 'Mia'
+    txt(500,901,who+' turns up in three of them.',49)
+
+def score(second):
+    txt(500,165,'We scored all 14,951 ways',56)
+    txt(500,239,'those four groups can overlap.',49)
+    txt(500,372,'To make me lose with 40 groups,',45,'body')
+    txt(500,434,'the scores had to add up to',45,'body')
+    txt(500,525,'zero or more.',81,'headline',BL)
+    if second:
+        line([(103,635),(897,635)],INK,3)
+        txt(500,725,'But every single score',55,'body')
+        txt(500,815,'was below zero.',77,'headline',RD)
+        txt(500,930,'So no such puzzle exists.',42,'body')
+
 def render(scene,t=1,n=40):
     global pen
     canvas=Image.new('RGB',(N*S,N*S),PAPER)
     pen=ImageDraw.Draw(canvas)
     banner()
-    if scene==0:
+    if scene=='start':
+        txt(500,214,'1961',194,'headline',BL)
+        txt(500,368,'Erdős and Hajnal studied',53,'body')
+        txt(500,439,'a puzzle about two colours.',53,'body')
+        for j in range(5):
+            face(500+(j-2)*171,621,1.45,j,j in (1,2),hop=14*swap(t) if j==2 else 0)
+        txt(500,838,'Here’s how to play',65)
+        txt(500,915,'with hats.',65)
+    elif scene=='chance':
+        odds(n)
+    elif scene=='trap':
+        txt(500,159,'1969   /   Abbott & Hanson',43,'body')
+        txt(500,263,'They found a way',70)
+        txt(500,346,'to make you lose.',70)
+        txt(500,489,'17 people. 51 groups.',76,'headline',RD)
+        for j in range(5):
+            face(500+(j-2)*135,649,1.1,j,t>=.5,hop=22*swap(t))
+        txt(500,810,'However you give out hats,',52,'body')
+        txt(500,885,'one group gets just one colour.',48,'body')
+    elif scene=='history':
+        records(n)
+    elif scene=='overlap':
+        overlap(n)
+    elif scene=='score':
+        score(n==2)
+    elif scene==0:
         txt(500,178,'One hat per person.',79)
         rich(288,[('Red',RD),(' or ',INK),('blue',BL),('.',INK)],80)
         five(0,t)
@@ -230,46 +330,57 @@ def render(scene,t=1,n=40):
         txt(500,144,'Can you pick 40 groups of five',54)
         txt(500,218,'that make this impossible?',56)
         grid(n)
-        caption('People can be in lots of groups.',43)
+        caption('I tried to prove you couldn’t.',43)
     elif scene==6:
-        txt(500,148,'No. We proved it works',69)
-        txt(500,228,'for ANY 40 groups of five.',55,'body')
+        txt(500,148,'You can always win',70)
+        txt(500,228,'with ANY 40 groups of five.',55,'body')
         grid(n,True)
         caption('We raised the guarantee from 34 to 40.',39)
     else:
-        txt(500,173,'To force a group to wear',61)
+        txt(500,162,'To force a group to wear',61)
         txt(500,252,'all red or all blue, you need',58)
         for j in range(5):face(237+j*132,409,1.11,j,False)
         txt(500,602,'at least 41 groups.',83)
-        txt(500,734,'m(5) ≥ 41',86,'number',BL)
+        txt(500,748,'41 ≤ m(5) ≤ 51',77,'number',BL)
         line([(48,851),(952,851)],INK,3)
-        txt(500,917,'AI-assisted proof in Lean 4',39,'body')
+        txt(500,917,'Lean 4 checked my proof for 40 groups.',38,'body')
     return canvas.resize((N,N),Image.Resampling.LANCZOS)
 
 story=[]
 def hold(ms,*params):story.append((ms,params))
 def change(stage):
     for i in range(1,10):hold(60,stage,i/10)
-hold(2450,0,0);change(0);hold(1320,0)
+hold(3040,'start')
+hold(2000,0,0);change(0);hold(1190,0)
 for i in range(1,11):hold(70,1,i/10)
-hold(2830,2)
+hold(2350,2)
 for stage in (3,4):
-    hold(660,stage,0);change(stage);hold(1900,stage)
+    hold(550,stage,0);change(stage);hold(1620,stage)
+hold(3150,'chance',1,1);hold(2600,'chance',1,2)
+hold(2090,'trap',0);change('trap');hold(1930,'trap')
+for i,ms in enumerate([1650,1260,1250,1300,2870],1):
+    hold(ms,'history',1,i)
 for n in range(4,41,4):hold(80,5,1,n)
-hold(2400,5)
-hold(3250,6)
-hold(4190,7)
+hold(2100,5)
+hold(3150,'overlap',1,2);hold(1910,'overlap',1,6)
+hold(3650,'score',1,1);hold(3280,'score',1,2)
+hold(3050,6)
+hold(3290,'history',1,6)
+hold(4040,7)
 
 def make():
-    sample=[render(*p) for p in [(0,0),(0,1),(2,1),(3,1),(4,1),(5,1),(6,1),(7,1)]]
+    sample=[render(*p) for p in [
+        ('start',),(0,0),(2,),(3,),(4,),('chance',1,1),('chance',1,2),
+        ('trap',),('history',1,5),(5,),('overlap',1,2),('overlap',1,6),
+        ('score',1,2),(6,),('history',1,6),(7,)]]
     if '--check' in sys.argv:
-        page=Image.new('RGB',(1480,740),PAPER)
+        page=Image.new('RGB',(1480,1480),PAPER)
         for i,f in enumerate(sample):
             page.paste(f.resize((370,370),Image.Resampling.LANCZOS),(370*(i%4),370*(i//4)))
         page.save(ROOT/'check.png')
         return
     strip=Image.new('RGB',(N*2,N*2))
-    for j,i in enumerate([0,2,6,7]):strip.paste(sample[i],(j%2*N,j//2*N))
+    for j,i in enumerate([2,7,13,14]):strip.paste(sample[i],(j%2*N,j//2*N))
     palette=strip.quantize(208,method=Image.Quantize.MEDIANCUT)
     images=[render(*p).quantize(palette=palette,dither=Image.Dither.NONE) for _,p in story]
     durations=[ms for ms,p in story]
