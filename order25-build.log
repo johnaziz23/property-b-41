@@ -1,0 +1,8 @@
+ℹ [64/122] Replayed PropertyB41.Native28
+info: PropertyB41/Native28.lean:17:0: 'PropertyB41.Case28.computed28' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ computed28._native.native_decide.ax_1_1]
+✔ [118/122] Built PropertyB41.Finish25 (491ms)
+✔ [120/122] Built PropertyB41 (231ms)
+Build completed successfully (122 jobs).

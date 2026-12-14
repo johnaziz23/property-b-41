@@ -1,0 +1,8 @@
+Counter({'both': 63, 'pair': 15, 'point': 14, 'guest': 14, 'c': 6, 'local': 2, 'old': 1})
+labelled ordered quadruples accounted for: 93289781784589200720
+four/cert-28-40.json quadruples 966 tests {'both': 63, 'point': 14, 'c': 6, 'pair': 15, 'guest': 14, 'local': 2, 'old': 1}
+largest coefficient -2233171180144787503841525290807944089174016/13
+Reduced boards excluded: 28 points 40 groups
+28 14951 ordered patterns; 966 orbits; maximum -2233171180144787503841525290807944089174016/13
+Exact agreement on 14,951 patterns and maximum.
+Maximum after scaling by 1482: -254581514536505775437933883152105626165837824

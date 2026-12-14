@@ -1,0 +1,6 @@
+labelled ordered quadruples accounted for: 3263306781970875024
+simplify24/cert-24-40.json quadruples 966 tests {'both': 58, 'c': 95, 'point': 4, 'b': 3, 'higher': 38, 'path': 4, 'pair': 186, 'guest': 18, 'panel': 3, 'local': 5}
+largest coefficient -6253487282222525295525275799420708870061698480410482154930176/3
+Reduced boards excluded: 24 points 40 groups
+24 14951 ordered patterns; 966 orbits; maximum -6253487282222525295525275799420708870061698480410482154930176/3
+Matched all 14951 ordered coefficients.

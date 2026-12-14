@@ -1,0 +1,16 @@
+labelled ordered quadruples accounted for: 171413185570770024
+four/cert-21-40.json quadruples 966 tests {'c': 282, 'b': 4, 'path': 12, 'pair': 201, 'local': 28}
+largest coefficient -260058813532139690304442901467804729344
+All boards excluded: 21 points 40 groups
+21 14951 ordered patterns; 966 orbits; maximum -260058813532139690304442901467804729344
+labelled ordered quadruples accounted for: 480804329674308024
+four/cert-22-40.json quadruples 966 tests {'c': 180, 'both': 20, 'b': 3, 'pair': 165, 'path': 11, 'local': 12, 'panel': 3, 'guest': 9}
+largest coefficient -71814415951340980620812475531599190900378898403408050925862912
+Reduced boards excluded: 22 points 40 groups
+22 14951 ordered patterns; 966 orbits; maximum -71814415951340980620812475531599190900378898403408050925862912
+labelled ordered quadruples accounted for: 1281773257114605024
+four/cert-23-40.json quadruples 966 tests {'both': 36, 'c': 172, 'point': 2, 'b': 6, 'path': 8, 'pair': 162, 'local': 13, 'guest': 13, 'panel': 4}
+largest coefficient -5781545176406050794285158808346960360393887785132293921701888
+Reduced boards excluded: 23 points 40 groups
+23 14951 ordered patterns; 966 orbits; maximum -5781545176406050794285158808346960360393887785132293921701888
+All 44853 ordered scores and all three maxima agree.

@@ -1,0 +1,13 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+replaying PropertyB41.Balance24
+replaying PropertyB41.Bank24
+replaying PropertyB41.Checkpoint24
+replaying PropertyB41.Hints24
+replaying PropertyB41.Inputs24
+replaying PropertyB41.Ledger24
+replaying PropertyB41.Read24
+replaying PropertyB41.Tensor24
+replaying PropertyB41.TensorInputs24
+replaying PropertyB41.TensorNumbers24
+replaying PropertyB41.Tests24
+replaying PropertyB41.Transfer24

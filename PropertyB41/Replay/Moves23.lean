@@ -1,0 +1,49 @@
+import PropertyB41.Replay.Q23B0
+import PropertyB41.Replay.Q23B1
+import PropertyB41.Replay.Q23B2
+import PropertyB41.Replay.Q23B3
+import PropertyB41.Replay.Q23B4
+import PropertyB41.Replay.Q23B5
+import PropertyB41.Replay.Q23B6
+import PropertyB41.Replay.Q23B7
+import PropertyB41.Replay.Q23B8
+import PropertyB41.Replay.Q23B9
+import PropertyB41.Replay.Q23B10
+import PropertyB41.Replay.Q23B11
+import PropertyB41.Replay.Q23B12
+import PropertyB41.Replay.Q23B13
+import PropertyB41.Replay.Q23B14
+import PropertyB41.Replay.Q23B15
+import PropertyB41.Replay.Q23B16
+import PropertyB41.Replay.Q23B17
+import PropertyB41.Replay.Q23B18
+import PropertyB41.Replay.Q23B19
+import PropertyB41.Replay.Q23B20
+import PropertyB41.Replay.Q23B21
+import PropertyB41.Replay.Q23B22
+import PropertyB41.Replay.Q23B23
+import PropertyB41.Replay.Q23B24
+import PropertyB41.Replay.Q23B25
+import PropertyB41.Replay.Q23B26
+import PropertyB41.Replay.Q23B27
+import PropertyB41.Replay.Q23B28
+import PropertyB41.Replay.Q23B29
+import PropertyB41.Replay.Q23B30
+import PropertyB41.Replay.Q23B31
+import PropertyB41.Replay.Q23B32
+import PropertyB41.Replay.Q23B33
+import PropertyB41.Replay.Q23B34
+import PropertyB41.Replay.Q23B35
+import PropertyB41.Replay.Q23B36
+import PropertyB41.Replay.Q23B37
+import PropertyB41.Replay.Q23B38
+import PropertyB41.Replay.Q23B39
+import PropertyB41.Replay.Q23B40
+import PropertyB41.Replay.Q23B41
+
+namespace PropertyB41.SmallOrders
+open Case28
+set_option maxHeartbeats 0
+theorem allMoves23 : ledger.all N23.checkMoves = true := by
+  simp only [ledger,List.all_append,Bool.true_and,checked23_0, checked23_1, checked23_2, checked23_3, checked23_4, checked23_5, checked23_6, checked23_7, checked23_8, checked23_9, checked23_10, checked23_11, checked23_12, checked23_13, checked23_14, checked23_15, checked23_16, checked23_17, checked23_18, checked23_19, checked23_20, checked23_21, checked23_22, checked23_23, checked23_24, checked23_25, checked23_26, checked23_27, checked23_28, checked23_29, checked23_30, checked23_31, checked23_32, checked23_33, checked23_34, checked23_35, checked23_36, checked23_37, checked23_38, checked23_39, checked23_40, checked23_41]
+end PropertyB41.SmallOrders

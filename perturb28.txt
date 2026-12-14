@@ -1,0 +1,1 @@
+First record: sign check accepts both; Lean evaluation accepts original, rejects +1.

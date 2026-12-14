@@ -1,0 +1,99 @@
+def PropertyB41.LowerBound41 : Prop :=
+∀ (α : Type) (H : Board α), Uniform H → List.length H ≤ 40 → Colourable H
+def PropertyB41.NormalCase : Prop :=
+∀ (n : Nat), 21 ≤ n → n ≤ 28 → ∀ (H : Rows), Normal n H → Colourable H
+def PropertyB41.SoundAt : Nat → Tests → Prop :=
+fun n T => ∀ (H : Rows), Normal n H → ¬Colourable H → ∀ (t : Nat × Scores.Score Row), t ∈ T → 0 ≤ Scores.quad H t.snd
+def PropertyB41.NegativeAt : Nat → Tests → Prop :=
+fun n T =>
+  ∀ (a b c d : Row),
+    RowAt n a →
+      RowAt n b →
+        RowAt n c →
+          RowAt n d →
+            have v := Scores.orbit (Scores.weighted T) a b c d;
+            v ≤ 0 ∧ ([a, b, c, d].Nodup → v < 0)
+PropertyB41.normal_iff : LowerBound41 ↔ NormalCase
+PropertyB41.error_or_pivot {α : Type} {H : Board α} (bad : ¬Colourable H) (L : List α) (R B : α → Prop) (nd : L.Nodup)
+  (dis : ∀ (y : α), R y → ¬B y) (fresh : ∀ (y : α), y ∈ L → ¬R y ∧ ¬B y)
+  (all : ∀ (A : List α), A ∈ H → ∀ (y : α), y ∈ A → R y ∨ B y ∨ y ∈ L) :
+  Error H R B ∨ ∃ A, A ∈ H ∧ ∃ C, C ∈ H ∧ Pivot A C R B L
+PropertyB41.Scores.orbit_sum {α : Type} (L : List α) (f : Scores.Score α) :
+  Scores.quad L (Scores.orbit f) = 24 * Scores.quad L f
+PropertyB41.Scores.square_identity {α : Type} [DecidableEq α] (L : List α) (z : α → Int) (k : Int)
+  (len : ↑L.length = k + 1) :
+  (Scores.pairs L fun x y => z x * z x + k * z x * z y) = k * (Scores.total L z * Scores.total L z)
+PropertyB41.Order.score_ok {α : Type} [DecidableEq α] {H : Board α} (π : Order H) (sz : List.length H = 40)
+  (nd : List.Nodup H) (uniform : Uniform H) (bad : ¬Colourable H) (z : List α → Int) : 0 ≤ Scores.quad H (π.score z)
+PropertyB41.from_certificates (checks : ∀ (n : Nat), 21 ≤ n → n ≤ 28 → ∃ T, SoundAt n T ∧ NegativeAt n T) : LowerBound41
+'PropertyB41.normal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PropertyB41.error_or_pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PropertyB41.Scores.orbit_sum' depends on axioms: [propext, Quot.sound]
+'PropertyB41.Scores.square_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PropertyB41.Order.score_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PropertyB41.from_certificates' depends on axioms: [propext, Classical.choice, Quot.sound]
+PropertyB41.Case28.count28 : List.length Case28.tests28 = 115
+PropertyB41.Case28.sound28 : SoundAt 28 Case28.tests28
+PropertyB41.Case28.represented {a b c d : Row} (ha : RowAt 28 a) (hb : RowAt 28 b) (hc : RowAt 28 c) (hd : RowAt 28 d)
+  (nd : [a, b, c, d].Nodup) :
+  ∃ v, v ∈ Case28.ledger ∧ ∃ r, r ∈ Case28.renamings ∧ Case28.relabel v.fst r = Case28.shape a b c d
+PropertyB41.Case28.ledger_size : Case28.ledger.length = 966
+PropertyB41.Case28.ledger_signs : Case28.ledger.all Case28.good = true
+def PropertyB41.Case28.EvaluationAgreement : Prop :=
+∀ (a b c d : Row),
+  RowAt 28 a →
+    RowAt 28 b →
+      RowAt 28 c →
+        RowAt 28 d →
+          [a, b, c, d].Nodup →
+            ∀ (v : Case28.Entry),
+              v ∈ Case28.ledger →
+                ∀ (r : Row),
+                  r ∈ Case28.renamings →
+                    Case28.relabel v.fst r = Case28.shape a b c d →
+                      Scores.orbit (Scores.weighted Case28.tests28) a b c d = v.snd.sum
+PropertyB41.Case28.close28 (eval : Case28.EvaluationAgreement) (H : Rows) : Normal 28 H → Colourable H
+'PropertyB41.Case28.sound28' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PropertyB41.Case28.represented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PropertyB41.Case28.ledger_signs' depends on axioms: [propext]
+'PropertyB41.Case28.close28' depends on axioms: [propext, Classical.choice, Quot.sound]
+PropertyB41.Case28.how_many : (List.filter (fun r => Case28.shortened r.snd) Case28.rules).length = 92
+PropertyB41.Case28.fast_eq : Case28.fastTests = Case28.tests28
+'PropertyB41.Case28.how_many' depends on axioms: [propext]
+'PropertyB41.Case28.fast_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+PropertyB41.Case28.anchor_eq {u : Case28.Runs} {p : Nat → Nat} {a b c d : Row} {i j k l : Nat} (t : Case28.Frame u p)
+  (A : Case28.Axis p a i) (B : Case28.Axis p b j) (C : Case28.Axis p c k) (D : Case28.Axis p d l) (s e : Nat)
+  (hs : Case28.admissible s) (w : List Int) :
+  Case28.grouped u s
+      (Case28.byCell s e w (Case28.menu s e 4) i j k l (Case28.joint i j (Case28.unpack u))
+        (Case28.joint i k (Case28.unpack u))) =
+    Scores.total (Case28.selection s e w a) fun q => Surplus.rooted q.fst q.snd a b c d
+PropertyB41.Case28.previous_eq {u : Case28.Runs} {p : Nat → Nat} {a b c : Row} {i j k : Nat} (t : Case28.Frame u p)
+  (A : Case28.Axis p a i) (B : Case28.Axis p b j) (C : Case28.Axis p c k) (w : List Int) (d : Row) :
+  Case28.grouped u 14 (Case28.previous w i j k) =
+    Scores.total (Case28.older w) fun q => Surplus.globalScore q.fst q.snd a b c d
+PropertyB41.Case28.colour_eq {u : Case28.Runs} {p : Nat → Nat} {a b c d : Row} {i j k l : Nat} (t : Case28.Frame u p)
+  (A : Case28.Axis p a i) (B : Case28.Axis p b j) (C : Case28.Axis p c k) (D : Case28.Axis p d l) (v : Row) :
+  Case28.grouped u (List.sum v) (Case28.dye i j k l v) =
+    Scores.total (Case28.probes (Case28.Probe.colour v) a b c) fun q => Surplus.last q a b c d
+PropertyB41.Case28.agree_of_check (ok : Case28.ledger.all Case28.checkEntry = true) : Case28.EvaluationAgreement
+PropertyB41.Case28.evaluationAgreement : Case28.EvaluationAgreement
+PropertyB41.Case28.colourable28 (H : Rows) (h : Normal 28 H) : Colourable H
+PropertyB41.Case28.remaining_iff : LowerBound41 ↔ ∀ (n : Nat), 21 ≤ n → n ≤ 27 → ∀ (H : Rows), Normal n H → Colourable H
+'PropertyB41.Case28.agree_of_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PropertyB41.Case28.computed28' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Case28.computed28._native.native_decide.ax_1_1]
+'PropertyB41.Case28.evaluationAgreement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Case28.computed28._native.native_decide.ax_1_1]
+'PropertyB41.Case28.colourable28' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Case28.computed28._native.native_decide.ax_1_1]
+'PropertyB41.Case28.remaining_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Case28.computed28._native.native_decide.ax_1_1]

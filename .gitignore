@@ -1,0 +1,8 @@
+.lake/
+.DS_Store
+__pycache__/
+*.py[cod]
+*.olean
+*.ilean
+/actual.txt
+/media/check.png

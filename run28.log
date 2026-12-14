@@ -1,0 +1,18 @@
+✔ [44/70] Built PropertyB41.Bridge28 (280ms)
+✔ [46/70] Built PropertyB41.Short28 (276ms)
+✔ [48/70] Built PropertyB41.Binomial28 (310ms)
+✔ [50/70] Built PropertyB41.Projection28 (257ms)
+✔ [52/70] Built PropertyB41.Select28 (357ms)
+✔ [54/70] Built PropertyB41.Compute28 (251ms)
+✔ [56/70] Built PropertyB41.Semantics28 (343ms)
+✔ [58/70] Built PropertyB41.Frame28 (308ms)
+✔ [60/70] Built PropertyB41.Rotation28 (738ms)
+✔ [62/70] Built PropertyB41.Agreement28 (347ms)
+ℹ [64/70] Built PropertyB41.Native28 (564s)
+info: PropertyB41/Native28.lean:17:0: 'PropertyB41.Case28.computed28' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ computed28._native.native_decide.ax_1_1]
+✔ [66/70] Built PropertyB41.Finish28 (349ms)
+✔ [68/70] Built PropertyB41 (223ms)
+Build completed successfully (70 jobs).
