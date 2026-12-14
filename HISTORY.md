@@ -4,6 +4,23 @@ You give me a list of groups of five. I see the whole list before I hand out the
 
 You can see the catch in the [animation](media/property-b-41.gif). Sam belongs to two groups. If I change his blue hat to red, I fix one group and ruin the other. Giving Jo a blue hat fixes both. What if you could arrange the groups so that **every** choice of hats goes wrong somewhere?
 
+## Two hats, two tries
+
+When Shuai Li’s team reported a guarantee for any 34 groups, I wanted to see whether I could get one more. With ChatGPT I got to 35. Then we tried 36, and kept going. The proof here covers all 40 in one go.
+
+The animation shows one of the counting ideas. Imagine you’ve written down a list of 40 groups that beats me every time. Put Jo back in red. Leave everyone else’s hat alone except Sam’s.
+
+* **Try blue.** Groups 1, 2 and 3 are mixed. Group 4 is all blue.
+* **Try red.** Groups 1, 2 and 3 are still mixed. This time group 5 is all red.
+
+Count a failure each time a group is all one colour. In the example, I tried twice and counted two failures. Subtract the number of tries: **2 − 2 = 0**. If your list really does beat me every time, each try costs me at least one failure. So that score can never be negative. A score of zero by itself proves nothing. We already know I can win this example by changing Jo’s hat.
+
+Why look at four groups? Pick three that are mixed on both tries. To see where a failure could come from, put each of the other 37 groups next to those three, one at a time. Each time, we only need to know which people the four groups share.
+
+The hard part was finding a way to add many tests together. We could count one test twice, another ten times, and so on. Adding up scores that are zero or higher still can’t give a negative number. But when we counted the same total by how the groups overlap, every pattern contributed a negative amount. That contradiction rules out an unbeatable list of 40.
+
+The two tries illustrate the idea. The [full proof](review/proof.md#3-tests-that-fix-three-rows) counts whole sets of hat assignments, combines several kinds of test, and accounts for every way to order the four groups.
+
 ## Reading the numbers
 
 The chart in the GIF counts groups I can **always get right**. Papers usually count the minimum number of groups you need to **force me to lose**, written *m(5)*. That's why a guarantee for 40 groups appears in the theorem as **at least 41**.

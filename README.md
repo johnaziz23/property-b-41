@@ -6,9 +6,11 @@ I give each person one hat, red or blue. I win if every group contains both colo
 
 **I can always win.** Even if you pick the groups specifically to trip me up.
 
-<img src="media/property-b-41.gif" alt="A hat game illustrates Property B. Sam and Jo fix two overlapping groups. The timeline shows how the guaranteed number of groups rose from 15 to 40, and how scoring four groups at a time rules out an impossible list of 40." width="520">
+In November, a team in Shanghai reported that this works for **any 34 groups**. I wanted to see if we could get one more. Working with ChatGPT, I got to 35, then kept going until we reached 40.
 
-[Watch the animation](media/property-b-41.gif) · [Read the story, year by year](HISTORY.md) · [Check the proof](VERIFICATION.md)
+<img src="media/property-b-41.gif" alt="Sam appears in two groups. Blue makes one group all blue; red makes the other all red. Changing Jo’s hat solves both. A single timeline shows the previous guarantee of 34 groups, then our steps from 35 to 40. Sam’s two hats illustrate how we counted failures to rule out an unbeatable list of 40." width="520">
+
+[Watch the animation](media/property-b-41.gif) · [Follow Sam’s example at your own pace](HISTORY.md#two-hats-two-tries) · [Read the history](HISTORY.md#reading-the-numbers) · [Check the proof](VERIFICATION.md)
 
 ## Why the answer says 41
 
